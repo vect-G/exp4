@@ -1,0 +1,34 @@
+cube_detector:
+  ros__parameters:
+    rgb_topic: "/camera/camera/color/image_raw"
+    depth_topic: "/camera/camera/aligned_depth_to_color/image_raw"
+    camera_info_topic: "/camera/camera/color/camera_info"
+    camera_frame: ""
+    cube_frame: "cube"
+    sync_slop: 0.08
+    task_stage: 5
+
+    # Default thresholds assume a red cube. Tune these on the Ubuntu machine.
+    use_secondary_hsv_range: true
+    hsv_lower_primary: [0, 120, 70]
+    hsv_upper_primary: [10, 255, 255]
+    hsv_lower_secondary: [160, 120, 70]
+    hsv_upper_secondary: [179, 255, 255]
+
+    min_component_area: 600
+    min_contour_area: 1500.0
+    approx_epsilon_ratio: 0.02
+    morph_open_kernel: 5
+    morph_close_kernel: 7
+
+    point_stride: 4
+    depth_scale: 0.001
+    min_depth_m: 0.08
+    max_depth_m: 1.50
+
+    plane_grid_resolution: 30
+    icp_max_correspondence_distance: 0.02
+    icp_max_iteration: 80
+
+    show_debug_windows: true
+    visualize_open3d: true
